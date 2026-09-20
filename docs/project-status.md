@@ -145,6 +145,7 @@ After a milestone, record the delivered scope, verification actually performed, 
 - Hearth upcoming-event titles and a Quest Board link now retain the selected Lodge context. The Quest Board uses its own verified Lodge selection and returns 404 for absent, repeated, malformed, or foreign selections.
 - Current-session checks passed: all 75 mocked regression checks (including the 9 activity checks), lint, TypeScript, production build, and diff whitespace validation. `npm run format:check` still reports pre-existing formatting differences across unrelated files.
 - Authenticated browser checks verified empty and populated Quest Board states; authorized event creation, edit, confirmed RSVP, participant rendering, and deletion; and the corresponding populated and restored-empty Hearth summaries. The event, RSVP, uniquely labelled temporary Lodge, and confirmed temporary account were removed through the Supabase dashboard. A read-only database check confirmed zero matching Lodges, memberships, events, and users.
+
 ## Pre-Milestone-5 consolidation — September 18, 2026
 
 - Consolidated the approved visual direction into docs/design/README.md; permanent production raster assets are under public/brand/, while visual-reference boards remain under docs/design/references/.
@@ -152,3 +153,10 @@ After a milestone, record the delivered scope, verification actually performed, 
 - Milestones 0–4 remain implemented; no application, database, migration, RLS, or authentication behavior changed in this pass.
 - Before declaring the original MVP complete, address or deliberately defer: secure Lodge invites and role-management flows; Quest Board participant role selection and group-composition summary; and Milestone 5 memory media/captions plus search/filtering.
 - Next planned checkpoint: UI/design alignment against the approved reference set, then Milestone 5.
+
+## Milestone 5 Hall of Legends and Chronicles checkpoint — September 17, 2026
+
+- Started `codex/milestone-5-legends-chronicles` from updated `main`. Added Lodge-scoped Hall of Legends and Chronicles listing/detail routes plus create, edit, and delete actions. The Hearth now links its canonical achievement and Chronicle summaries to their detail pages.
+- Manual accomplishments are explicitly labelled as Lodge-recorded. The existing `blizzard` source remains reserved for a future trusted importer; no Blizzard achievement import or unsupported event/character relationship was invented.
+- Applied `20260917200241_harden-legends-and-chronicles.sql` to Lanternmere. It normalizes legacy null sources to `manual`, constrains sources to `manual`/`blizzard`, freezes achievement Lodge/creator and Chronicle Lodge/author identities, and rejects achievement character references not explicitly shared to the selected Lodge.
+- Current-session checks passed: lint, TypeScript, production build, diff whitespace, remote migration history, and all 75 preserved mocked regressions. Browser verification and a disposable-database RLS rehearsal remain pending; no live achievements or Chronicle entries were created during this work.
