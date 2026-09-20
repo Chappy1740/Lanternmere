@@ -145,6 +145,7 @@ After a milestone, record the delivered scope, verification actually performed, 
 - Hearth upcoming-event titles and a Quest Board link now retain the selected Lodge context. The Quest Board uses its own verified Lodge selection and returns 404 for absent, repeated, malformed, or foreign selections.
 - Current-session checks passed: all 75 mocked regression checks (including the 9 activity checks), lint, TypeScript, production build, and diff whitespace validation. `npm run format:check` still reports pre-existing formatting differences across unrelated files.
 - Authenticated browser checks verified empty and populated Quest Board states; authorized event creation, edit, confirmed RSVP, participant rendering, and deletion; and the corresponding populated and restored-empty Hearth summaries. The event, RSVP, uniquely labelled temporary Lodge, and confirmed temporary account were removed through the Supabase dashboard. A read-only database check confirmed zero matching Lodges, memberships, events, and users.
+
 ## Pre-Milestone-5 consolidation — September 18, 2026
 
 - Consolidated the approved visual direction into docs/design/README.md; permanent production raster assets are under public/brand/, while visual-reference boards remain under docs/design/references/.
@@ -152,3 +153,47 @@ After a milestone, record the delivered scope, verification actually performed, 
 - Milestones 0–4 remain implemented; no application, database, migration, RLS, or authentication behavior changed in this pass.
 - Before declaring the original MVP complete, address or deliberately defer: secure Lodge invites and role-management flows; Quest Board participant role selection and group-composition summary; and Milestone 5 memory media/captions plus search/filtering.
 - Next planned checkpoint: UI/design alignment against the approved reference set, then Milestone 5.
+
+## Milestone 5 Hall of Legends and Chronicles checkpoint — September 17, 2026
+
+Recovered historical checkpoint from the laptop stash; the database and verification claims below were not independently rerun during recovery.
+
+- Started `codex/milestone-5-legends-chronicles` from updated `main`. Added Lodge-scoped Hall of Legends and Chronicles listing/detail routes plus create, edit, and delete actions. The Hearth now links its canonical achievement and Chronicle summaries to their detail pages.
+- Manual accomplishments are explicitly labelled as Lodge-recorded. The existing `blizzard` source remains reserved for a future trusted importer; no Blizzard achievement import or unsupported event/character relationship was invented.
+- Applied `20260917200241_harden-legends-and-chronicles.sql` to Lanternmere. It normalizes legacy null sources to `manual`, constrains sources to `manual`/`blizzard`, freezes achievement Lodge/creator and Chronicle Lodge/author identities, and rejects achievement character references not explicitly shared to the selected Lodge.
+- Current-session checks passed: lint, TypeScript, production build, diff whitespace, remote migration history, and all 75 preserved mocked regressions. Browser verification and a disposable-database RLS rehearsal remain pending; no live achievements or Chronicle entries were created during this work.
+
+## Milestone 5 recovery and review — September 19, 2026
+
+- Recovered the 15 saved Milestone 5 files on `codex/milestone-5-recovery`, based on `main` at `1ad1291`. The original stash remains intact. Resolved the handoff conflict by retaining both checkpoints; retained current Hearth panels, icons, and layout while restoring accomplishment and Chronicle detail links.
+- Repaired existing regression harness mocks for the new icon and image imports. Added a rendered-link regression for selected-Lodge context and current Hearth panel styling.
+- Verification run in this recovery session: full lint, TypeScript, all 77 mocked checks (13 profile, 21 character enhancement, 11 Hearth context, 9 Main character, 8 roster, 10 activity, 5 Quest Board), and production build passed. The first build could not fetch Google Fonts in the sandbox; the network-enabled retry passed. Targeted lint after test edits and diff whitespace checks passed.
+- Review found unfinished behavior: update/delete actions can report success for zero affected rows, and the accomplishment edit form submits an empty character ID that can clear an existing relationship. Address these with focused mutation tests before treating the recovered feature as ready.
+- Authenticated browser testing, a disposable-database RLS rehearsal, and current remote migration verification were not run. No database changes were applied. The restored migration's previously recorded deployment is historical evidence only.
+- Recovery is complete; Milestone 5 remains in progress. Next step: fix and test the recovered mutation behavior, then verify authorization and browser flows. Media/captions, search/filtering, and the other original-MVP gaps remain outstanding. Changes are uncommitted and not pushed.
+
+## Milestone 5 mutation regression checkpoint — September 19, 2026
+
+- Fixed the recovered mutation behavior: accomplishment and Chronicle updates/deletes now treat zero affected rows as failures, and accomplishment edits do not submit or overwrite the existing character relationship.
+- Added five focused mocked mutation checks covering retained achievement character relationships and zero-row update/delete results. Current-session validation also passed full lint, TypeScript, and diff whitespace checks.
+- Started the local development server and confirmed the protected Hall route redirects an unauthenticated request to `/sign-in`. No authenticated browser session is available in this environment, so listing/detail/form behavior, responsive layout, and authorization UI remain unverified in the browser. No live records or database state were changed.
+- Next step: authenticate an existing local browser session, then verify the Hall and Chronicle empty/list/detail/edit flows at desktop and 390px. Obtain explicit authorization before creating and later deleting temporary browser-test records.
+
+## Milestone 5 authenticated browser checkpoint — September 19, 2026
+
+- Restored local Supabase connectivity by restarting the development server with network access. The sign-in route recovered from repeated 25-second authentication timeouts to a normal response, and the authenticated Hearth, Hall of Legends, and Chronicles routes rendered successfully.
+- With explicit authorization, created uniquely labelled temporary Chronicle and accomplishment entries in the verified Lodge. Verified their Lodge-scoped list, detail, and edit routes, then removed both entries. The Hall list rendered after accomplishment cleanup; no temporary entries remain.
+- Browser verification exposed and fixed two mutation UX defects: successful edits now redirect to their Lodge-scoped detail page, while successful deletions redirect to their Lodge-scoped list. Deletes now also require and query by the selected Lodge ID. A stale development client safely rejected the first deletion attempt without its Lodge ID; after refresh, the scoped deletion succeeded.
+- Expanded `tests/milestone-5/check-legends-actions.cjs` to eight mocked mutation checks, covering retained achievement-character relationships, scoped successful redirects, and zero-row failures. Current-session lint, TypeScript, and diff whitespace checks passed.
+- Desktop authenticated flows are verified. Phone-width layout, keyboard navigation, error-state browser coverage, disposable-database RLS rehearsal, and current remote migration verification remain outstanding. Changes are uncommitted and not pushed.
+
+## Milestone 5 disposable-database security checkpoint — September 19, 2026
+
+- Verified the documented disposable project contains the Hall/Chronicle base tables but has no migration history and no Milestone 5 hardening triggers. The linked Lanternmere production project was inspected read-only only; its migration history includes `20260917200241` plus later remote migrations and was not changed.
+- Added and ran `tests/milestone-5/legends-security-rehearsal.sql` against the disposable project. It applied the exact recovered Milestone 5 migration inside a transaction, asserted the source constraint and both identity/boundary triggers, then rolled back. The result was `MILESTONE 5 SECURITY REHEARSAL PASSED AND ROLLED BACK`.
+- A final read-only query confirmed zero Milestone 5 triggers remained after rollback. No persistent disposable or production database records/schema changes were made.
+- Current remote migration verification remains outstanding because the recovery branch has not been reconciled with production's three later migrations. Phone-width, keyboard, and error-state browser coverage also remain outstanding.
+
+## Milestone 5 keyboard checkpoint — September 19, 2026
+
+- Authenticated browser keyboard checks on Chronicles confirmed a visible focus indicator from the page and visible focus on the `Write a Chronicle` control. Phone-width behavior and browser error-state coverage remain unverified in this session.

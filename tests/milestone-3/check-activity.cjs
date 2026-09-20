@@ -53,7 +53,10 @@ const client = {
 };
 const { LodgeActivity } = load('src/components/lodge-activity.tsx', {
   'react/jsx-runtime': require('react/jsx-runtime'),
-  'next/link': { default: ({ children }) => children },
+  'next/link': {
+    default: ({ children, ...props }) => require('react').createElement('a', props, children),
+  },
+  'lucide-react': { BookOpen: () => null, CalendarDays: () => null, Trophy: () => null },
   '@/lib/hearth/activity': activity,
   '@/lib/hearth/context': {
     getViewer: async () => {
@@ -163,6 +166,13 @@ async function check(label, fn) {
         assert.match(html, new RegExp(`aria-labelledby="${section}-heading"`));
     },
   );
+  await check('memory links retain the selected Lodge and current panel styling', async () => {
+    const html = await render();
+    assert.ok(html.includes(`href="/hall-of-legends/${rows.achievements[0].id}?lodge=${lodge}"`));
+    assert.ok(html.includes(`href="/chronicles/${rows.chronicle_entries[0].id}?lodge=${lodge}"`));
+    assert.match(html, /lodge-panel/);
+    assert.match(html, /lodge-list-row/);
+  });
   await check('user text is escaped and long excerpts are bounded', async () => {
     rows.events[0].title = '<script>alert(1)</script>';
     rows.chronicle_entries[0].body = 'x'.repeat(300);

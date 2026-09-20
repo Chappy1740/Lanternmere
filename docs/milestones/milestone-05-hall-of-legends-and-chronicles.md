@@ -1,7 +1,7 @@
 # Milestone 5 — Hall of Legends and Chronicles
 
 ## Status
-Next / not started.
+In progress. Preliminary listing/detail and create/edit/delete implementation was recovered on `codex/milestone-5-recovery` on September 19, 2026. Recovery passes compilation and existing mocked regressions; mutation review findings, feature-specific security/browser verification, and remaining scope are outstanding. See `docs/project-status.md` for the current checkpoint.
 
 ## Purpose
 Preserve accomplishments, memorable moments, and the shared history of each Lodge.
