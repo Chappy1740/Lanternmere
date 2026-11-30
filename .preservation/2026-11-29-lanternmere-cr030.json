@@ -1,0 +1,196 @@
+{
+  "record_type": "Exact-byte preservation snapshot, not an implementation or release handoff",
+  "date": "2026-11-29",
+  "source_repository": "Chappy1740/Lanternmere",
+  "source_branch": "DETACHED",
+  "source_full_commit": "d7d9ebe7ab4b2a6de8130cd9123a0406a557ad55",
+  "preservation_branch": "codex/preserve-2026-11-29-lanternmere-cr030",
+  "preservation_writer": "Codex, Start shift chat 01a2275b-2191-7430-a528-94d612bdda91",
+  "authorization": "Owner: Do all of this let me know when its done. Scope: preserve listed local work, commit and push eligible source snapshots.",
+  "original_worktree_and_index": "Untouched",
+  "status": "Preserved only; product tests not run, not merged, not deployed, not owner-accepted",
+  "remaining_gates": "Original task ownership, current-main reconciliation, appropriate testing and independent review remain required before integration. All execution locks remain.",
+  "files": [
+    {
+      "path": "docs/milestones/guild-weekly-progress-reconciliation.md",
+      "sha256": "8a2febe1f43aeb9f61c5924a0446970820c8ea3407fa2c47abd8c39511e378ca",
+      "deleted": false
+    },
+    {
+      "path": "docs/milestones/guild-weekly-progress-review-fixes.md",
+      "sha256": "67f8fc3bea09fbe699f04c81347b703fe0ebfe58872806eb59f8356842d3495e",
+      "deleted": false
+    },
+    {
+      "path": "docs/milestones/milestone-01-front-door.md",
+      "sha256": "c8eb2316d7d03fccff648b1b2fccdd06af713dd583ba6e207e5661d5243a4b30",
+      "deleted": false
+    },
+    {
+      "path": "docs/milestones/milestone-07-guild-operations.md",
+      "sha256": "de39cb7362b57cf3f5e1451fb352716289ee09f33b207a7f001fe49eda31ebd2",
+      "deleted": false
+    },
+    {
+      "path": "docs/milestones/preview-migration-continuation-2026-10-28.md",
+      "sha256": "cd11b555c463afd95609e523a86d7a2ed89241f58e5a0e028e7932cd71e72677",
+      "deleted": false
+    },
+    {
+      "path": "docs/project-status.md",
+      "sha256": "ad334d210d84117bc3450bbb16305a4a7b504e8a1448e06d09bc94e0e262eb6b",
+      "deleted": false
+    },
+    {
+      "path": "docs/project-tracker.json",
+      "sha256": "3e04a849f6a1a727378cb0da65ec2e3300540fd1739d91b4993699ac167cd178",
+      "deleted": false
+    },
+    {
+      "path": "src/app/(app)/guild-hall/page.tsx",
+      "sha256": "b6fb30866023e2b2dfa46319ad0302e06315cb8592cd0d9e582b5c2df91f8d9d",
+      "deleted": false
+    },
+    {
+      "path": "src/app/(app)/guild-hall/progress/actions.ts",
+      "sha256": "9fe23ee9f9a1b2a396b754fdc4230ad556cf27f20c11c2e925bc06b55dac61ab",
+      "deleted": false
+    },
+    {
+      "path": "src/app/(app)/guild-hall/progress/details-actions.ts",
+      "sha256": "bb2a8e17a47dfa7c2a35135915c3e0e1d8e87f1d62de8ea449261f0cc5ae7eb2",
+      "deleted": false
+    },
+    {
+      "path": "src/app/(app)/guild-hall/progress/page.tsx",
+      "sha256": "14d6bf48a980f606a7c684ae8350b550b33bda32753c68019ee64aed73282673",
+      "deleted": false
+    },
+    {
+      "path": "src/app/(app)/war-table/page.tsx",
+      "sha256": "827f3b652a4791b1442cbdab53f7d61aa58acd7de3f452f2f1d295ca719c71e5",
+      "deleted": false
+    },
+    {
+      "path": "src/components/guild-weekly-progress-board.tsx",
+      "sha256": "3f1b1791583d349bb257f67e3584cdb70a015799fad564bff16aec7031a932ca",
+      "deleted": false
+    },
+    {
+      "path": "src/components/guild-weekly-progress-forms.tsx",
+      "sha256": "25a715efe93b4c51a73adb243a72cc37705f25f2e6646b4b0fad5ff63b8a906d",
+      "deleted": false
+    },
+    {
+      "path": "src/lib/guild-weekly-progress.ts",
+      "sha256": "327da63c4197073696ad60a9880aa3906fce78e9a44a77fe0be77d47d6ed0eb9",
+      "deleted": false
+    },
+    {
+      "path": "src/lib/guilds.ts",
+      "sha256": "10bf9fbc406405f86df34dcbaabc7564b72e28198eff1b70d2163997e1816c39",
+      "deleted": false
+    },
+    {
+      "path": "src/lib/query-completeness.ts",
+      "sha256": "dbd7dc2c53487c9a2b018195d6b7320a4f358157ae740b130b980e700394d53e",
+      "deleted": false
+    },
+    {
+      "path": "src/lib/weekly-raider-progress.ts",
+      "sha256": "45a41255a53d6b6f698bfaaa78eee0cad57714b816e5b030fe8ce2eacd992400",
+      "deleted": false
+    },
+    {
+      "path": "src/lib/wow/character-profile.ts",
+      "sha256": "20fb0b327ef0e50caee9bf2ecdf4fb28487ab2dfd738ccaffd719fa1407b5ffd",
+      "deleted": false
+    },
+    {
+      "path": "src/lib/wow/weekly-mythic-runs.ts",
+      "sha256": "fdbbd9692b36e22821babe7636aa26c79553f9c0befdc6548565aa3a4ef81db7",
+      "deleted": false
+    },
+    {
+      "path": "supabase/migrations/20261026184612_guild_weekly_raider_progress.sql",
+      "sha256": "64262b7cf7be27824d6059ce1f6b9fbfa8ec34e4f20f90bbe4d06aa276416339",
+      "deleted": false
+    },
+    {
+      "path": "tests/milestone-2/check-profile-errors.cjs",
+      "sha256": "4f93964afafd72488d24a3efb0b0b9788d6f48d4c2aa6cafc52415b7a003d6ab",
+      "deleted": false
+    },
+    {
+      "path": "tests/milestone-3/check-character-enhancements.cjs",
+      "sha256": "ed808a53829ad892de2032e6c3992752d9cfdac683f346814c4c3a4a1a0fbd76",
+      "deleted": false
+    },
+    {
+      "path": "tests/status/project-progress.test.cjs",
+      "sha256": "7707f6b87a67d42ec3b17685fdb479fa285d892563aa184daab34a9764636c7a",
+      "deleted": false
+    },
+    {
+      "path": "tests/weekly-progress/README.md",
+      "sha256": "e80e7eb4c9d824bb3c5c6275e2882252665b9d2d25d24c7612da4de78b419d0a",
+      "deleted": false
+    },
+    {
+      "path": "tests/weekly-progress/check-access.cjs",
+      "sha256": "971d764ec8631f0840554be144c440e431476a1bef7e101180b9defac0aeddd5",
+      "deleted": false
+    },
+    {
+      "path": "tests/weekly-progress/check-database-actions.mjs",
+      "sha256": "66368e26a4a0253a46c4dd29dd3736d601ad6ef87efed6ebd010ea9de337bd7e",
+      "deleted": false
+    },
+    {
+      "path": "tests/weekly-progress/check-progress.cjs",
+      "sha256": "85ace705993d52fbc1da493691f9bfd99687cf8bc46dd8f9f6704e725feb44b8",
+      "deleted": false
+    },
+    {
+      "path": "tests/weekly-progress/check-provider.cjs",
+      "sha256": "06690b6306bc886834a856bad14458afdd963feaf0a0ce82730e77be35c8c965",
+      "deleted": false
+    },
+    {
+      "path": "tests/weekly-progress/check-review-fixes.cjs",
+      "sha256": "9fdc0e2d1719ea389637c676f24123b778ff13aae6987f282c97574c9844018c",
+      "deleted": false
+    },
+    {
+      "path": "tests/weekly-progress/check-ui.cjs",
+      "sha256": "0ecf57f3da0d95dad16352c4509e77c1ec491e1c1c4e7bc8116b650a77394d9b",
+      "deleted": false
+    },
+    {
+      "path": "tests/weekly-progress/load.cjs",
+      "sha256": "49517d4a29a8b1d2bce605786bc522c37d7983b13b0077d148e5de7ce46fb8f4",
+      "deleted": false
+    },
+    {
+      "path": "tests/weekly-progress/permissions-rehearsal.sql",
+      "sha256": "98cabcb05e693ba421c5928c555485a309cb2e7a84013d26496d96ec9e6a0697",
+      "deleted": false
+    },
+    {
+      "path": "tests/weekly-progress/preview.mjs",
+      "sha256": "e12c1889a2722ee41d48774197414bb39e7c922f6d88112253fd06652150eaec",
+      "deleted": false
+    },
+    {
+      "path": "tests/weekly-progress/rehearse-history.mjs",
+      "sha256": "7d3293a6a4f9ed1f5db3812a01845c58e43c2abf7c418d70f1bd820f1f98f2a8",
+      "deleted": false
+    },
+    {
+      "path": "tests/weekly-progress/rehearse.mjs",
+      "sha256": "019fd414cbc23588750140df3329e2dfa1875911a274ca859d7b987b2247205a",
+      "deleted": false
+    }
+  ],
+  "local_only_exclusions": []
+}

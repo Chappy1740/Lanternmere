@@ -3,6 +3,7 @@ import 'server-only';
 import { cache } from 'react';
 import { z } from 'zod';
 import { getViewer } from '@/lib/hearth/context';
+import { hasCompleteRows } from '@/lib/query-completeness';
 
 const roleSchema = z.enum(['guild_master', 'officer', 'raid_leader', 'loot_council', 'recruiter']);
 const membershipSchema = z.object({
@@ -95,13 +96,21 @@ const guildMemberSchema = z.object({
 
 export type GuildMember = z.infer<typeof guildMemberSchema>;
 
-export async function loadGuildMembers(guildId: string) {
+export async function loadGuildMembers(guildId: string, requireComplete = false) {
   const { supabase } = await getViewer();
-  const { data, error } = await supabase
+  let query = supabase
     .from('guild_members')
-    .select('id, profile_id, joined_at, profiles(display_name), guild_member_roles(role, granted_at)')
+    .select(
+      'id, profile_id, joined_at, profiles(display_name), guild_member_roles(role, granted_at)',
+      requireComplete ? { count: 'exact' } : {},
+    )
     .eq('guild_id', guildId)
-    .order('joined_at', { ascending: true });
+    .order('joined_at', { ascending: true })
+    .order('id', { ascending: true });
+  if (requireComplete) query = query.limit(1000);
+  const result = await query;
+  if (requireComplete && !hasCompleteRows(result, 1000)) return null;
+  const { data, error } = result;
   const parsed = z.array(guildMemberSchema).safeParse(data);
   if (error || !parsed.success) return null;
   const { data: claim, error: claimError } = await supabase
@@ -219,13 +228,27 @@ export async function loadGuildRoster(
     (() => {
       const query = supabase
         .from('guild_roster_entries')
-        .select('blizzard_character_id, character_name, realm_slug, class_name, rank_index, source_refreshed_at', { count: 'exact' })
+        .select(
+          'blizzard_character_id, character_name, realm_slug, class_name, rank_index, source_refreshed_at',
+          { count: 'exact' },
+        )
         .eq('guild_id', guildId);
       return sort === 'name'
-        ? query.order('character_name').order('blizzard_character_id').range(start, start + 49)
+        ? query
+            .order('character_name')
+            .order('blizzard_character_id')
+            .range(start, start + 49)
         : sort === 'class'
-          ? query.order('class_name').order('character_name').order('blizzard_character_id').range(start, start + 49)
-          : query.order('rank_index').order('character_name').order('blizzard_character_id').range(start, start + 49);
+          ? query
+              .order('class_name')
+              .order('character_name')
+              .order('blizzard_character_id')
+              .range(start, start + 49)
+          : query
+              .order('rank_index')
+              .order('character_name')
+              .order('blizzard_character_id')
+              .range(start, start + 49);
     })(),
   ]);
   const parsedSnapshot = rosterSnapshotSchema.safeParse(snapshot.data);
@@ -367,14 +390,20 @@ export type GuildRaidAuditEvent = z.infer<typeof guildRaidAuditSchema>;
 export async function loadGuildRaidAudit(guildId: string) {
   const { supabase } = await getViewer();
   const [raid, loot] = await Promise.all([
-    supabase.from('guild_audit_events')
+    supabase
+      .from('guild_audit_events')
       .select('id, action, actor_id, created_at')
-      .eq('guild_id', guildId).like('action', 'guild.raid_%')
-      .order('created_at', { ascending: false }).limit(30),
-    supabase.from('guild_audit_events')
+      .eq('guild_id', guildId)
+      .like('action', 'guild.raid_%')
+      .order('created_at', { ascending: false })
+      .limit(30),
+    supabase
+      .from('guild_audit_events')
       .select('id, action, actor_id, created_at')
-      .eq('guild_id', guildId).like('action', 'guild.loot_%')
-      .order('created_at', { ascending: false }).limit(30),
+      .eq('guild_id', guildId)
+      .like('action', 'guild.loot_%')
+      .order('created_at', { ascending: false })
+      .limit(30),
   ]);
   const parsedRaid = z.array(guildRaidAuditSchema).safeParse(raid.data);
   const parsedLoot = z.array(guildRaidAuditSchema).safeParse(loot.data);
@@ -384,28 +413,55 @@ export async function loadGuildRaidAudit(guildId: string) {
     .slice(0, 30);
 }
 
-export async function loadGuildRaidOperations(guildId: string) {
+export async function loadGuildRaidOperations(
+  guildId: string,
+  requireComplete = false,
+  selectedOperationId?: string | null,
+) {
   const { supabase } = await getViewer();
-  const { data, error } = await supabase.rpc('list_guild_raid_operations', { p_guild_id: guildId });
+  let query = supabase.rpc(
+    'list_guild_raid_operations',
+    { p_guild_id: guildId },
+    requireComplete ? { count: 'exact' } : {},
+  );
+  if (requireComplete) query = query.limit(1000);
+  const result = await query;
+  if (requireComplete && !hasCompleteRows(result, 1000)) return null;
+  const { data, error } = result;
   const operations = z.array(guildRaidOperationSchema).safeParse(data);
   if (error || !operations.success) return null;
-  const ids = operations.data.map((operation) => operation.id);
+  const ids = operations.data
+    .filter(
+      (operation) => selectedOperationId === undefined || operation.id === selectedOperationId,
+    )
+    .map((operation) => operation.id);
   if (!ids.length)
     return { operations: operations.data, members: [], assignments: [], attendance: [] };
+  let memberQuery = supabase
+    .from('guild_raid_operation_members')
+    .select(
+      'id, operation_id, guild_member_id, planning_status, raid_role, character_id',
+      requireComplete ? { count: 'exact' } : {},
+    )
+    .in('operation_id', ids)
+    .order('id');
+  if (requireComplete) memberQuery = memberQuery.limit(1000);
   const [members, assignments, attendance] = await Promise.all([
-    supabase
-      .from('guild_raid_operation_members')
-      .select('id, operation_id, guild_member_id, planning_status, raid_role, character_id')
-      .in('operation_id', ids),
-    supabase
-      .from('guild_raid_assignments')
-      .select('id, operation_id, title, details, assigned_guild_member_id')
-      .in('operation_id', ids),
-    supabase
-      .from('guild_raid_attendance')
-      .select('id, operation_id, guild_member_id, attendance_status, context_note')
-      .in('operation_id', ids),
+    memberQuery,
+    requireComplete
+      ? Promise.resolve({ data: [], error: null, count: 0 })
+      : supabase
+          .from('guild_raid_assignments')
+          .select('id, operation_id, title, details, assigned_guild_member_id')
+          .in('operation_id', ids),
+    requireComplete
+      ? Promise.resolve({ data: [], error: null, count: 0 })
+      : supabase
+          .from('guild_raid_attendance')
+          .select('id, operation_id, guild_member_id, attendance_status, context_note')
+          .in('operation_id', ids),
   ]);
+  if (requireComplete && !hasCompleteRows(members, 1000)) return null;
   const parsedMembers = z.array(guildRaidOperationMemberSchema).safeParse(members.data);
   const parsedAssignments = z.array(guildRaidAssignmentSchema).safeParse(assignments.data);
   const parsedAttendance = z.array(guildRaidAttendanceSchema).safeParse(attendance.data);

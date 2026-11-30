@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 68,
-  "updatedAt": "2026-10-13",
+  "revision": 79,
+  "updatedAt": "2026-11-04",
   "milestones": [
     {
       "number": 0,
@@ -39,6 +39,12 @@
           "title": "Guide returning members who try to create another account",
           "status": "done",
           "requestId": "CR-028"
+        },
+        {
+          "id": "M1-account-deletion",
+          "title": "Delete requested accounts and all account-linked data after 30 days",
+          "status": "todo",
+          "requestId": "CR-031"
         }
       ],
       "description": "Account registration, email confirmation, sign-in, and secure Lodge invitations.",
@@ -100,8 +106,15 @@
     {
       "number": 7,
       "name": "The Guild Hall",
-      "status": "implemented",
-      "work": [],
+      "status": "in_progress",
+      "work": [
+        {
+          "id": "M7-weekly-raider-progress",
+          "title": "Reconcile and deliver the original Guild/raid-team weekly progress comparison",
+          "status": "in_progress",
+          "requestId": "CR-030"
+        }
+      ],
       "description": "Guild membership, verified leadership, consented readiness, and Guild operations.",
       "specification": "milestone-07-guild-operations.md"
     },
@@ -352,7 +365,7 @@
       "requestedAt": "2026-10-01",
       "milestone": null,
       "status": "in_progress",
-      "note": "Investigate live Cloudflare Error 1102 on Membership and, as requested October 13, sign-in/navigation. Will confirmed Workers Free and declined a paid upgrade. The paid-only cap was removed. Approved mitigation commit 38758b6 reduces speculative page loads, repeated date formatting, and cookie-free refresh setup; focused regressions, lint, TypeScript, and Workers build passed. Its connected build succeeded and a new version activated at 100% traffic. A signed-out sign-in probe returned 200, but authenticated CPU/navigation retests remain pending. No resolved live failure is claimed. Earlier Membership-specific acceptance remains open."
+      "note": "Investigate live Cloudflare Error 1102 on Membership and, as requested October 13, sign-in/navigation. Will confirmed Workers Free and declined a paid upgrade. The paid-only cap was removed. Approved mitigation commit 38758b6 reduces speculative page loads, repeated date formatting, and cookie-free refresh setup; focused regressions, lint, TypeScript, and Workers build passed. Its connected build succeeded and a new version activated at 100% traffic. A signed-out sign-in probe returned 200. After the October 24 dependency-security release, Will reported no errors in the requested phone sign-in and single Hearth-load check. This is one successful user-reported attempt, not measured CPU usage or repeated-navigation acceptance. No resolved intermittent failure is claimed. Earlier Membership-specific acceptance remains open."
     },
     {
       "id": "CR-007",
@@ -537,9 +550,31 @@
       "milestone": 15,
       "status": "in_progress",
       "note": "Will requested signed-in problem and idea submissions with private owner replies. The linked migration and two-account rollback privacy fixture passed; the tables and retention job are installed. The feature is published. Will also requested a friendly explanation when a private conversation cannot be opened; the detail route now uses the same neutral unavailable message for denied and missing reports. Remaining real-account and phone acceptance stays open."
+    },
+    {
+      "id": "CR-030",
+      "title": "Reconcile original leadership weekly raider-progress dashboard requirement",
+      "requestedAt": "2026-10-26",
+      "milestone": 7,
+      "status": "in_progress",
+      "note": "Original-requirement clarification recorded October 26; the original request date is not established. Will authorized the website Guild/raid-team progress implementation and separately approved local migration preparation and isolated database testing. The local patch reuses verified Guild roles, canonical raid rosters, consented Blizzard snapshots and per-week sharing. It adds targets, qualifying reported runs/remaining work, reported weekly raid kills/Vault slots, freshness, filters, phone cards and gear/partial observed-activity details. Both the minimal rehearsal and a 65-migration repository-history replay passed in memory and rolled back. Real save actions and the installed Supabase SDK also passed against migrated SQL through explicit local fetch/session adapters, including downstream-failure atomicity. Platform shims remain; this is not actual PostgREST or hosted acceptance. Complete weekly totals and Vault slots are player-reported, not automatically verified. The original weekly spreadsheet was not recovered; four owner screenshots supply the detail reference. No hosted database application, provider change or deployment is approved or completed. Actual Supabase/PostgREST integration, multi-account/data-source and physical phone acceptance remain open; see the weekly-progress reconciliation document. Independent v2 review received October 28. A separate exact-base cloud branch contains untested draft fixes for stale unmet filtering, query completeness, snapshot overfetch/on-demand authorized details and save errors. US reset evidence and account-deletion attribution remain unresolved. No new hosted acceptance or release is claimed. After owner approval, all eight targeted local regressions, focused lint, route-type generation and TypeScript passed October 28 using locked dependencies with lifecycle scripts disabled. This verifies the local candidate only; hosted acceptance and release remain open. Owner decision October 28: reports meeting all configured goals remain Met throughout the same reset week regardless of age; older unmet reports remain in Work remaining, and a new week is Unknown until reported. Implemented locally; hosted acceptance remains open. October 28 desktop continuation: exact cloud patch recovered in isolation. Guarded preview migration deliveries and a separately disclosed four-table read correction are prepared and locally checked, not approved or executed on the preview. No feature release or new live acceptance is claimed. Owner-approved October 28 preview baseline completion and scoped core read restoration are now executed and independently verified. Preview has 64 original migrations; the final weekly-progress migration remains unapplied. This is not a feature release or live acceptance. Owner decisions November 4: NA accounts use NA resets (existing us region), EU accounts use EU resets; exact schedule evidence and application/SQL boundary verification remain open. Account deletion must remove the account and everything tied to it 30 days after the deletion request, tracked as CR-031. The target-author retention policy is settled; required updated_by cleanup and the scheduled deletion workflow remain unimplemented."
+    },
+    {
+      "id": "CR-031",
+      "title": "Delete requested accounts and everything tied to them after 30 days",
+      "requestedAt": "2026-11-04",
+      "milestone": 1,
+      "status": "accepted",
+      "note": "Will requires account deletion and removal of everything tied to that account 30 days after the deletion request. This is separate from reversible inactivity/dormancy. Record the request and due time, review database and stored-file ownership, resolve the weekly-target updated_by deletion blocker, and verify complete cleanup, the 30-day boundary, retry recovery and unrelated-account isolation. Targeted source inspection found no existing requested-account-deletion workflow. Accepted scope only; no product code, hosted migration or real account deletion has been performed."
     }
   ],
   "acceptance": [
+    {
+      "id": "A-19",
+      "title": "Guild weekly progress: permissions, selected roster, resets, source accuracy and physical iPhone acceptance",
+      "status": "open",
+      "note": "CR-030 is locally implemented for review. Both the minimal PostgreSQL rehearsal and 65-migration repository-history replay passed October 26, including deferred character-claim constraints. Real save actions and installed SDK calls passed against migrated SQL through isolated fetch/session adapters, including report/consent rollback after forced audit failure. Synthetic fixtures rolled back. Actual PostgREST relationship handling, hosted schema parity and multi-account consent, real sign-in, source coverage, concurrency and physical phone saves/refresh remain open. Local tests do not establish deployed acceptance or complete automatic Vault tracking. October 28 review fixes are drafts with regression coverage prepared but unrun. Include the new count/projection queries and on-demand details authorization in real API acceptance; the current stale-completion rule remains unchanged. Subsequent owner-authorized focused local verification passed eight scripts, lint and TypeScript. New real count/projection/detail reads, concurrency and physical iPhone acceptance remain unverified. Latest October 28 source implements the owner-approved same-week Met rule, superseding the earlier stale-completion note. The exact candidate is recovered locally. Delivery-specific in-memory rollback/repeat checks passed; preview migration continuation and scoped read correction await approval. Real API, concurrency and physical phone acceptance remain open. Subsequent owner-approved preview baseline completion passed on real PostgreSQL 17.11 with independent migration-source and grant readback. Final feature SQL, actual Auth/PostgREST, concurrency and phone acceptance remain open. November 4 owner decisions settle regional reset selection and 30-day requested account deletion. Verify authoritative reset instants, application/SQL parity and account-linked target cleanup; these decisions do not establish implementation or live acceptance."
+    },
     {
       "id": "A-01",
       "title": "Live Battle.net rank-zero claim and rank-nonzero denial",
@@ -554,7 +589,7 @@
       "id": "A-03",
       "title": "Authenticated Worker sign-in, sign-out, and session persistence",
       "status": "open",
-      "note": "After the October 5 native form repair was deployed, Will confirmed fresh sign-in reaches his Hearth, refresh retains his session, and sign-out works. That user-reported evidence is preserved. Reopened October 13 after Will reported Error 1102 during sign-in to the Hearth and an agent-run signed-out GET /sign-in reproduced a CPU-limit failure. A subsequent sign-in POST returned 303 and the account page loaded successfully during his retry. No repair, account identity, or complete Hearth/refresh/sign-out retest is confirmed."
+      "note": "After the October 5 native form repair was deployed, Will confirmed fresh sign-in reaches his Hearth, refresh retains his session, and sign-out works. That user-reported evidence is preserved. Reopened October 13 after Will reported Error 1102 during sign-in to the Hearth and an agent-run signed-out GET /sign-in reproduced a CPU-limit failure. A subsequent sign-in POST returned 303 and the account page loaded successfully during his retry. Following the October 24 dependency-security release, Will reported no errors in the requested phone sign-in and single Hearth-load check. The agent did not observe that session. Account identity, a fresh refresh/sign-out retest and repeated-navigation CPU reliability remain unverified, so this acceptance check stays open."
     },
     {
       "id": "A-04",
