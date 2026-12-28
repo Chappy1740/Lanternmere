@@ -8,15 +8,19 @@
 - **Limits:** Applies to Claude Code only; Codex does not read `.claude/`. It catches honest mistakes and is not a security boundary. Creating a local env file from its example is now the owner's step.
 - **Status ladder:** Implemented — Claude, `claude/adoring-bohr-b1knbs` @ `af7fc0abf9215ed291fe0df5b844aa697eb5fc20`. Tested — Claude, this session: 15 should-block and 11 should-allow commands behaved as expected, plus one end-to-end run through the configured hook command. No repo test suite was run (configuration-only change). Merged — Yes, owner-approved ("Merge all three and push") on 2026-11-10: [PR #28](https://github.com/Chappy1740/Lanternmere/pull/28) → main `dae2c372666a9e47232cb949735794ee2ba18309`. Applies to new Claude Code sessions started from main. Deployed — not applicable to the app; any build triggered by the merge was not read back.
 
+## November 3 owner decision — UAT sharing is repo-only
+
+Owner decision, recorded by Claude Code from chat; not yet committed or accepted in a PR. UAT sharing between Claude Code and Codex is **repo-only**: results, URLs, commit IDs and acceptance states go in this repository's shared records, and screenshots or notes go in the PR. Neither agent gets a login, Access seat, service token or other credential for hosted UAT or live sites, and no preview URLs, new UAT sites or access changes are implied. UAT and pilot data must be synthetic or explicitly marked pilot data; no real customer data or PII. Changing any of this needs a new owner decision. Record: this file and `docs/project-tracker.json` (tracker not yet updated for this decision). The browsable UAT checklist stays as is; notes you copy into it do not update the tracker.
+
 ## Browsable UAT checklist — October 30, 2026
 
 - Prepared on `docs/uat-checklist` from verified GitHub main `9f3645e1c14e1b9fdf2c66a5b06f0bb721c4e9d0`. The handoff's patch was unavailable locally; the downloaded `lanternmere-uat.html` supplied the checklist, with a standalone HTML wrapper, mobile viewport metadata and repository formatting.
 - [Lanternmere UAT](uat/lanternmere-uat.html) preserves all 18 checks and their tracker revision 68 states. Notes stay in browser-local storage; copying evidence does not update the tracker. The runbook links to the page and keeps the tracker authoritative.
 - Fresh local checks passed: targeted Prettier with the installed Tailwind plugin, JavaScript syntax, all 18 tracker-state comparisons, unique phase coverage, source checklist-content comparison and `git diff --check`. Browser policy blocked opening the local file URL, so visual and interaction verification remain unperformed. The draft PR's `validate` job must supply CI evidence separately.
 - Authorization covers the documentation branch and draft PR only. Merge and hosted acceptance remain separate; no product code, tracker state, database, provider settings or production deployment changed. The earlier private-artifact publication is reported by the handoff and was not independently verified here.
-- Next: obtain a successful `validate` check and review the draft PR; then run A-03 on the phone and record its actual result before changing acceptance state.
+- Subsequent GitHub readback: [PR #23](https://github.com/Chappy1740/Lanternmere/pull/23) merged at `650875df76359fc8972dc67f4c46744e47268cce` after a successful Actions `validate` on its PR head. The PR separately records a failed Cloudflare build check. Neither result establishes hosted acceptance. Run A-03 on the phone and record the result before changing its acceptance state.
 
-## Current source checkpoint — October 30, 2026
+## Source checkpoint — October 30, 2026 (historical)
 
 - Verified main before this branch: `d7d9ebe7ab4b2a6de8130cd9123a0406a557ad55`, merged dependency-security PR #17. Its connected Workers Build succeeded. That confirms a build check, not the currently active production Worker or hosted acceptance.
 - Open drafts #18 (weekly progress), #19 (environment error names) and #20 (tandem guidance) are separate work. In particular #18 needs its own database/release gates; none is merged by this task.
@@ -24,7 +28,7 @@
 - Branch protection and a passing workflow are separate requirements. Before this task, main was unprotected and had no Actions workflow. Check this branch's PR and the actual GitHub ruleset for the applied state; configuration source alone is not enforcement.
 - Applied/read back: active main-only [ruleset 26202441](https://github.com/Chappy1740/Lanternmere/rules/26202441), with required up-to-date Actions `validate`, PR/resolved-thread requirement, no deletion/force pushes and no bypass actors. The [first consistency PR run](https://github.com/Chappy1740/Lanternmere/actions/runs/41047970760) passed all steps on `2e3a0e88c619ccc2568215ea1ad8e386017c2846`; each later head requires its own checks. Fresh local Codex results: 42/42 mocked entries, lint, targeted formatting, both builds, regenerated route types and TypeScript passed. See [CI receipt and limitations](CI.md).
 - Historical dependency findings, Workers Free CPU reliability, rank-0 claim/multi-account privacy and physical-iPhone/live acceptance remain open. No product tracker acceptance state is advanced by this consistency pass. Current production identity and provider configuration are UNKNOWN here.
-- Next: validate and review the consistency branch, then require its successful `validate` check and PR rule before further product merges. Preserve existing deployment, database/auth and spending boundaries.
+- Subsequent GitHub readback: [consistency PR #22](https://github.com/Chappy1740/Lanternmere/pull/22) merged at `9f3645e1c14e1b9fdf2c66a5b06f0bb721c4e9d0`. [PR #25](https://github.com/Chappy1740/Lanternmere/pull/25) added Claude Code Read-tool deny rules and local ignores and merged at `a0123e0dd46e9a1d6950f6ee951a961db9afb5c9` on November 3. The rules do not establish coverage for shell access or every starting directory. Preserve existing deployment, database/auth and spending boundaries.
 
 ## Historical project record
 
