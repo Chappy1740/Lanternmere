@@ -1,5 +1,23 @@
 # Project status and handoff
 
+## December 28, 2026 — Lanternmere paused (Wren, Claude)
+
+**AMBER.** Owner decision in chat on December 28, 2026: pause Lanternmere. The pause starts when [PR #37](https://github.com/Chappy1740/Lanternmere/pull/37) merges. The live site stays up. No new work starts until the owner resumes it.
+
+**Parked drafts, in restart order**
+
+1. [PR #33](https://github.com/Chappy1740/Lanternmere/pull/33) at `d0d892de2f4ad9a3ec2579184783e71822f1dac6`: Claude Code safety hook update. Fixes for the eight review findings are pushed. Needs a re-review and an update to current `main`.
+2. [PR #19](https://github.com/Chappy1740/Lanternmere/pull/19) at `608213037583362c9969ee121de355a58031bbb6`: names the failing variables in startup errors, never their values. Needs an update to current `main`, `validate` on the new head and a review.
+3. [PR #18](https://github.com/Chappy1740/Lanternmere/pull/18) at `180fe90d9ffb6782a2f28953f722956d810874b6`: Guild weekly progress (CR-030). **Do not merge** until its release gates are met, including the hosted migration and the owner's release approval.
+
+**Two versions of CR-030.** Separate local work is saved on `codex/preserve-2026-11-29-lanternmere-cr030` at `f237bba`. It differs from #18, including its copy of `20261026184612_guild_weekly_raider_progress.sql`. Compare the two and choose one before applying any migration.
+
+**Still open at the pause (tracker revision 69):** 16 of 18 live acceptance checks, six accepted or in-progress requests, and work items `M1-password-recovery-link` and `M15-03`. Pausing marks none of them done or accepted.
+
+**While paused:** keep every branch. Any merge to `main` starts a production Workers build, so none without the owner's explicit approval. Security updates and live-site problems still go to the owner.
+
+**Next action on resume:** verify `main`, the open drafts and the live site against this entry, then start with #33.
+
 ## November 10, 2026 — Claude Code Bash safety hook (Claude)
 
 **AMBER.** Owner approved adding this from a setup review ("Ok a c", then "Ok commit and push", then "Ok both" for a draft PR and this record). The owner assigned this tooling task to Claude Code directly. It changes no product code, provider settings, database or deployment.
@@ -10,7 +28,7 @@
 
 ## November 3 owner decision — UAT sharing is repo-only
 
-Owner decision, recorded by Claude Code from chat; not yet committed or accepted in a PR. UAT sharing between Claude Code and Codex is **repo-only**: results, URLs, commit IDs and acceptance states go in this repository's shared records, and screenshots or notes go in the PR. Neither agent gets a login, Access seat, service token or other credential for hosted UAT or live sites, and no preview URLs, new UAT sites or access changes are implied. UAT and pilot data must be synthetic or explicitly marked pilot data; no real customer data or PII. Changing any of this needs a new owner decision. Record: this file and `docs/project-tracker.json` (tracker not yet updated for this decision). The browsable UAT checklist stays as is; notes you copy into it do not update the tracker.
+Owner decision, recorded by Claude Code from chat and merged December 28 in [PR #36](https://github.com/Chappy1740/Lanternmere/pull/36) at `7d7e70ea4dfec202a7d057330dbb22a32e3fbfc7`. UAT sharing between Claude Code and Codex is **repo-only**: results, URLs, commit IDs and acceptance states go in this repository's shared records, and screenshots or notes go in the PR. Neither agent gets a login, Access seat, service token or other credential for hosted UAT or live sites, and no preview URLs, new UAT sites or access changes are implied. UAT and pilot data must be synthetic or explicitly marked pilot data; no real customer data or PII. Changing any of this needs a new owner decision. Record: this file and `docs/project-tracker.json` (`decisions`, tracker revision 69). The browsable UAT checklist stays as is; notes you copy into it do not update the tracker.
 
 ## Browsable UAT checklist — October 30, 2026
 
