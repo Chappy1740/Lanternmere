@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 68,
-  "updatedAt": "2026-10-13",
+  "revision": 69,
+  "updatedAt": "2026-12-28",
   "milestones": [
     {
       "number": 0,
@@ -636,6 +636,14 @@
       "title": "Live feedback submission, private replies and triage, access denial, and phone usability",
       "status": "open",
       "note": "Will confirmed status save/refresh/reopen, actual owner-account submission, reply persistence, and closed-thread UI. On October 11 his second account confirmed owner-inbox denial and the new access message, submitted a report with a receipt, and exchanged replies in both directions with the owner. He requested owners save Reviewing or Planned before replying; the form and action now enforce this for New reports. On October 13 the displayed report appeared to be the second account's own report; denial of another account's report remains inconclusive, and a new sign-in Error 1102 interrupted the retest. Still verify the reply gate live, denial of another member's report detail link, abuse limits, broader accessibility, and actual scheduled deletion. A-18 remains open."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "OD-001",
+      "title": "UAT sharing between Claude Code and Codex is repo-only",
+      "decidedAt": "2026-11-03",
+      "note": "UAT results, URLs, commit IDs and acceptance states go in this repository's shared records; screenshots or notes go in the PR. Changing this needs a new owner decision. Full record: docs/project-status.md. Working rule only; not counted in project progress."
     }
   ]
 }
